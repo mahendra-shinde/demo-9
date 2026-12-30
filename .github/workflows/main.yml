@@ -1,0 +1,26 @@
+name: Composite-action-demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  lint-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: &node_defaults
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "package-lock.json"
+      - run: npm ci && npm run lint
+        working-directory: api
+
+  lint-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: *node_defaults
+      - run: npm ci && npm run lint
+        working-directory: web

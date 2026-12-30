@@ -1,0 +1,8 @@
+{
+  "name": "anchors-lab",
+  "private": true,
+  "workspaces": [
+    "api",
+    "web"
+  ]
+}
